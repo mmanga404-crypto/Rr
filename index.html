@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kingdom Animalia: Phylum Chordata | Biology Lesson - Pwani Mchangani Secondary School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #eaf7e6;
+            color: #1e3a2f;
+            padding: 20px;
+        }
+
+        /* Main container */
+        .lesson-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 32, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* Header with school theme */
+        .header {
+            background: linear-gradient(135deg, #0b4d3a, #1b7a4f);
+            color: white;
+            padding: 1.8rem 2.5rem;
+            text-align: center;
+        }
+
+        .school-badge {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            background: rgba(255,255,240,0.2);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .teacher-tag {
+            margin-top: 0.8rem;
+            font-style: italic;
+            font-size: 0.95rem;
+            background: #2b8c5e;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+        }
+
+        /* content body */
+        .content {
+            padding: 2rem 2.2rem;
+        }
+
+        /* objectives card */
+        .objectives-card {
+            background: #f0f9f0;
+            border-left: 8px solid #1e7e4a;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .objectives-card h3, .section-title {
+            font-size: 1.6rem;
+            color: #0b5e3a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .objectives-card ul {
+            list-style-type: none;
+            padding-left: 0.5rem;
+        }
+
+        .objectives-card li {
+            margin-bottom: 0.7rem;
+            padding-left: 1.8rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .objectives-card li::before {
+            content: "✓";
+            color: #1e7e4a;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* general styling */
+        .section {
+            margin-bottom: 2.4rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            border-bottom: 3px solid #cbe5cf;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            flex: 1 1 280px;
+            background: #fefefe;
+            border-radius: 24px;
+            padding: 1.2rem 1.4rem;
+            box-shadow: 0 8px 20px rgba(0, 32, 0, 0.08);
+            transition: transform 0.2s;
+            border: 1px solid #daecd9;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #ffffff;
+            border-color: #9fc8aa;
+        }
+
+        .card h4 {
+            font-size: 1.4rem;
+            color: #1a6e48;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #1e7e4a;
+            padding-left: 12px;
+        }
+
+        .card p, .card ul {
+            font-size: 0.95rem;
+            color: #2c4a3b;
+        }
+
+        .card ul {
+            margin-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .card li {
+            margin: 0.4rem 0;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .feature-item {
+            background: #eef5ea;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: #155f3c;
+            border: 1px solid #c7e0c0;
+        }
+
+        .subphyla-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .subphyla-table th {
+            background-color: #1e7e4a;
+            color: white;
+            padding: 12px 10px;
+            font-weight: 600;
+        }
+
+        .subphyla-table td {
+            border: 1px solid #cfe6d3;
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        .subphyla-table tr:nth-child(even) {
+            background-color: #f9fff7;
+        }
+
+        .example-box {
+            background: #faf5e8;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1rem;
+            border-left: 5px solid #d4a11e;
+        }
+
+        .quiz-section {
+            background: #fef7e0;
+            padding: 1.8rem;
+            border-radius: 28px;
+            margin-top: 2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 1rem 1.2rem;
+            border-radius: 20px;
+        }
+
+        .quiz-question p {
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .quiz-options label {
+            background: #eef2ea;
+            padding: 5px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        input[type="radio"] {
+            margin-right: 6px;
+            accent-color: #1e7e4a;
+        }
+
+        .quiz-btn {
+            background: #1e7e4a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .quiz-btn:hover {
+            background: #0b5a38;
+            transform: scale(0.98);
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 12px;
+            border-radius: 40px;
+            background: #e0f0e3;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #103d2e;
+            color: #cfe6db;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 700px) {
+            .content {
+                padding: 1.2rem;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+        .highlight {
+            background: #e0f0e3;
+            border-radius: 12px;
+            padding: 0.2rem 0.4rem;
+            font-weight: bold;
+            color: #0a462f;
+        }
+        hr {
+            margin: 20px 0;
+            border-color: #cfe6d3;
+        }
+    </style>
+</head>
+<body>
+<div class="lesson-container">
+    <div class="header">
+        <div class="school-badge">🇹🇿 MINISTRY OF EDUCATION · TANZANIA CURRICULUM</div>
+        <h1>Phylum Chordata</h1>
+        <h2>Kingdom Animalia · Form Four Biology</h2>
+        <div class="teacher-tag">👩‍🏫 Teacher: Mmanga | Pwani Mchangani Secondary School</div>
+    </div>
+
+    <div class="content">
+        <!-- Lesson Objectives -->
+        <div class="objectives-card">
+            <h3>📘 Lesson Objectives (By the end of this lesson, students will be able to:)</h3>
+            <ul>
+                <li>Define Phylum Chordata and state its main features</li>
+                <li>Identify the four distinguishing characteristics of chordates</li>
+                <li>Classify chordates into major subphyla: Urochordata, Cephalochordata, and Vertebrata</li>
+                <li>Describe examples and key adaptations of each subphylum</li>
+                <li>Explain the economic and ecological importance of chordates in Tanzania and worldwide</li>
+            </ul>
+        </div>
+
+        <!-- Introduction -->
+        <div class="section">
+            <div class="section-title">🔬 Introduction: What is Phylum Chordata?</div>
+            <p>Phylum Chordata is a large and diverse group within Kingdom Animalia. Members of this phylum exhibit remarkable complexity and include familiar animals such as fish, amphibians, reptiles, birds, and mammals – including humans! In Tanzania, we find many chordates in our national parks, marine waters (e.g., Indian Ocean coast), and savannas. Understanding chordates helps us appreciate biodiversity and evolution.</p>
+            <div class="feature-list">
+                <div class="feature-item">🐟 Over 65,000 species</div>
+                <div class="feature-item">🌍 Worldwide distribution</div>
+                <div class="feature-item">🧠 Highly developed nervous system</div>
+                <div class="feature-item">🦴 Presence of backbone in most (Vertebrates)</div>
+            </div>
+        </div>
+
+        <!-- Key characteristics -->
+        <div class="section">
+            <div class="section-title">🧬 Four Essential Characteristics of Chordates</div>
+            <div class="info-grid">
+                <div class="card">
+                    <h4>1. Notochord</h4>
+                    <p>Flexible, rod-like structure providing skeletal support. Present at some life stage; in vertebrates it is replaced by the vertebral column (backbone).</p>
+                </div>
+                <div class="card">
+                    <h4>2. Dorsal Hollow Nerve Cord</h4>
+                    <p>Nerve cord running along the back (dorsal side), develops into the central nervous system (brain & spinal cord).</p>
+                </div>
+                <div class="card">
+                    <h4>3. Pharyngeal Slits</h4>
+                    <p>Paired openings near the mouth region; in aquatic chordates they become gills, in land animals they develop into parts of ears and tonsils.</p>
+                </div>
+                <div class="card">
+                    <h4>4. Post-anal Tail</h4>
+                    <p>Muscular tail that extends beyond the anus; present at some embryonic stage, reduced in humans but present in many animals.</p>
+                </div>
+            </div>
+            <div class="example-box">
+                💡 <strong>Did you know?</strong> Even humans, as chordates, exhibit all four features at some embryonic stage: notochord (later becomes spine), dorsal nerve cord (spinal cord), pharyngeal pouches, and a post-anal tail (early embryo).
+            </div>
+        </div>
+
+        <!-- Subphyla of Chordata -->
+        <div class="section">
+            <div class="section-title">🐠 Subphyla of Chordata</div>
+            <p>Based on the presence or absence of a backbone, chordates are divided into three main subphyla:</p>
+            <table class="subphyla-table">
+                <thead>
+                    <tr><th>Subphylum</th><th>Main features</th><th>Examples (Local & Global)</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Urochordata</strong> (Tunicates)</td>
+                        <td>Marine, sac-like; adults are sessile, retain only pharyngeal slits; notochord only in larval tail.</td>
+                        <td>Sea squirts, salps. Found in coastal waters including Zanzibar channel.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cephalochordata</strong> (Lancelets)</td>
+                        <td>Small, fish-shaped marine animals; notochord persists throughout life; no true backbone.</td>
+                        <td>Lancelets (Branchiostoma). Shallow tropical seas, not common near Tanzania but present in warm waters.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vertebrata</strong> (Craniata)</td>
+                        <td>Possess vertebral column (backbone) made of vertebrae; well-developed brain, skull, advanced organs.</td>
+                        <td>Fish (Tilapia, Nile perch), amphibians (frogs), reptiles (lizards, snakes, crocodiles), birds (ostrich, weaver), mammals (lions, zebras, humans).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Vertebrate classes (focus on Tanzania context) -->
+        <div class="section">
+            <div class="section-title">🦁 Vertebrates: The Backbone Animals (Subphylum Vertebrata)</div>
+            <p>This is the largest group and includes most chordates we see in daily life. Vertebrates are further divided into classes:</p>
+            <div class="info-grid">
+                <div class="card"><h4>🐟 Pisces (Fish)</h4><p>Gills, scales, fins. Examples: Tilapia, catfish, lungfish. Important protein source in Tanzanian lakes (Victoria, Tanganyika).</p></div>
+                <div class="card"><h4>🐸 Amphibia</h4><p>Moist skin, dual life (water & land). Examples: Frogs, toads, caecilians. Found in wetlands around Pwani region.</p></div>
+                <div class="card"><h4>🐍 Reptilia</h4><p>Scales, lay eggs on land. Examples: Nile crocodile, African rock python, geckos, chameleons.</p></div>
+                <div class="card"><h4>🐦 Aves (Birds)</h4><p>Feathers, wings, beaks. Tanzania has over 1,100 species: ostriches, flamingos, fish eagles, hornbills.</p></div>
+                <div class="card"><h4>🐘 Mammalia</h4><p>Mammary glands, hair/fur, three middle ear bones. Examples: Lions, elephants, zebras, hippos, humans, bats.</p></div>
+            </div>
+        </div>
+
+        <!-- Economic & Ecological Importance -->
+        <div class="section">
+            <div class="section-title">🌿 Importance of Chordates (Tanzania & Global)</div>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                <li><strong>Food & Livelihood:</strong> Fisheries (Nile perch, sardines, tuna) support coastal communities like Pwani, Mtwara, and lake zones.</li>
+                <li><strong>Wildlife Tourism:</strong> Tanzania’s national parks (Serengeti, Ngorongoro, Selous) host diverse chordates, generating revenue and jobs.</li>
+                <li><strong>Ecological balance:</strong> Birds control insects, mammals disperse seeds, reptiles regulate pests.</li>
+                <li><strong>Scientific & Medical Research:</strong> Studying mammals and birds helps medical advances; chordate model organisms (zebrafish, mice).</li>
+                <li><strong>Cultural significance:</strong> Lions (national animal), elephants (ivory heritage), and many birds feature in Tanzanian art and traditions.</li>
+            </ul>
+            <div class="feature-item" style="background:#e6f2ec; margin-top:0.8rem;">📌 On the coast of Pwani Mchangani, fish and marine chordates like rays and even dolphins (mammals) are part of the Indian Ocean ecosystem.</div>
+        </div>
+
+        <!-- Quick Review: Summary table -->
+        <div class="section">
+            <div class="section-title">📖 Summary: Chordates at a Glance</div>
+            <table class="subphyla-table" style="margin-top: 8px;">
+                <tr><th>Feature</th><th>Description</th></tr>
+                <tr><td>Kingdom</td><td>Animalia</td></tr>
+                <tr><td>Phylum</td><td>Chordata</td></tr>
+                <tr><td>Key traits</td><td>Notochord, dorsal nerve cord, pharyngeal slits, post-anal tail (at least in embryo)</td></tr>
+                <tr><td>Major subphyla</td><td>Urochordata, Cephalochordata, Vertebrata</td></tr>
+                <tr><td>Classes under Vertebrata</td><td>Pisces, Amphibia, Reptilia, Aves, Mammalia</td></tr>
+                <tr><td>Examples in Tanzania</td><td>Tilapia, frog, crocodile, marabou stork, impala, human</td></tr>
+            </table>
+        </div>
+
+        <!-- Interactive Quiz Section (Formative Assessment) -->
+        <div class="quiz-section" id="quizSection">
+            <h3>📝 Quick Check: Test Your Knowledge</h3>
+            <p>Answer the following questions to review today's lesson on Phylum Chordata.</p>
+            <div id="quizContainer">
+                <!-- Question 1 -->
+                <div class="quiz-question" data-correct="b">
+                    <p>1️⃣ Which of the following is NOT a characteristic feature of all chordates at some stage of life?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="a"> A) Dorsal hollow nerve cord</label>
+                        <label><input type="radio" name="q1" value="b"> B) Exoskeleton of chitin</label>
+                        <label><input type="radio" name="q1" value="c"> C) Post-anal tail</label>
+                        <label><input type="radio" name="q1" value="d"> D) Pharyngeal slits</label>
+                    </div>
+                </div>
+                <!-- Question 2 -->
+                <div class="quiz-question" data-correct="c">
+                    <p>2️⃣ Which subphylum contains animals that have a backbone or vertebral column?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="a"> A) Urochordata</label>
+                        <label><input type="radio" name="q2" value="b"> B) Cephalochordata</label>
+                        <label><input type="radio" name="q2" value="c"> C) Vertebrata</label>
+                        <label><input type="radio" name="q2" value="d"> D) Hemichordata</label>
+                    </div>
+                </div>
+                <!-- Question 3 -->
+                <div class="quiz-question" data-correct="a">
+                    <p>3️⃣ In Tanzania, which of the following is a common fish (chordate) from Lake Victoria?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="a"> A) Nile perch</label>
+                        <label><input type="radio" name="q3" value="b"> B) Lungfish</label>
+                        <label><input type="radio" name="q3" value="c"> C) Sea squirt</label>
+                        <label><input type="radio" name="q3" value="d"> D) Lancelet</label>
+                    </div>
+                </div>
+                <!-- Question 4: Vertebrate classes -->
+                <div class="quiz-question" data-correct="b">
+                    <p>4️⃣ Which class of vertebrates has mammary glands and hair?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="a"> A) Aves</label>
+                        <label><input type="radio" name="q4" value="b"> B) Mammalia</label>
+                        <label><input type="radio" name="q4" value="c"> C) Reptilia</label>
+                        <label><input type="radio" name="q4" value="d"> D) Amphibia</label>
+                    </div>
+                </div>
+                <!-- Question 5: general characteristic -->
+                <div class="quiz-question" data-correct="d">
+                    <p>5️⃣ The notochord in vertebrates is usually replaced by the ________ during development.</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="a"> A) Skull</label>
+                        <label><input type="radio" name="q5" value="b"> B) Pharynx</label>
+                        <label><input type="radio" name="q5" value="c"> C) Ribcage</label>
+                        <label><input type="radio" name="q5" value="d"> D) Backbone (Vertebral column)</label>
+                    </div>
+                </div>
+            </div>
+            <button class="quiz-btn" id="submitQuiz">✅ Submit Answers</button>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+
+        <!-- assignment / closure -->
+        <div class="section" style="margin-top: 1rem;">
+            <div class="section-title">✍️ Class Activity & Homework</div>
+            <p><strong>Activity:</strong> In groups of three, discuss one example of a chordate found in Pwani region (e.g., fish, bird, mammal). List its chordate features (notochord or backbone, pharyngeal slits, etc.). Present to class next meeting.</p>
+            <p><strong>Homework:</strong> Draw a well-labeled diagram showing the four main chordate features on a fish OR an early human embryo. Write a short paragraph on the importance of protecting Tanzanian marine chordates along the coast.</p>
+            <div style="background: #edf7f0; border-radius: 18px; padding: 0.8rem; margin-top: 1rem; border: 1px solid #bcddba;">
+                🌟 <strong>Teacher's note (Mmanga):</strong> Relate to local examples - ask students to name animals they see near Pwani Mchangani or from trips to Mikumi or Saadani National Park.
+            </div>
+        </div>
+    </div>
+    <footer>
+        © 2025 Pwani Mchangani Secondary School · Biology Department (Tanzania Ordinary Level Syllabus) · Inspire, Explore, Conserve Biodiversity.
+    </footer>
+</div>
+
+<script>
+    const submitBtn = document.getElementById('submitQuiz');
+    const feedbackDiv = document.getElementById('quizFeedback');
+
+    submitBtn.addEventListener('click', function() {
+        let score = 0;
+        const totalQuestions = 5;
+        // Correct answers per question based on data-correct attribute of .quiz-question
+        const questions = document.querySelectorAll('.quiz-question');
+        const answers = {
+            q1: 'b',
+            q2: 'c',
+            q3: 'a',
+            q4: 'b',
+            q5: 'd'
+        };
+
+        // evaluate each
+        for (let i = 1; i <= totalQuestions; i++) {
+            const selectedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selectedRadio) {
+                const userValue = selectedRadio.value;
+                if (answers[`q${i}`] === userValue) {
+                    score++;
+                }
+            }
+        }
+
+        let message = '';
+        if (score === totalQuestions) {
+            message = `🎉 Excellent! You scored ${score}/${totalQuestions}. You have mastered the Phylum Chordata! Keep up the great work, Pwani Mchangani scientists! 🌟`;
+        } else if (score >= 3) {
+            message = `👍 Good effort! You scored ${score}/${totalQuestions}. Review the notochord function and subphyla classification to improve. Great start! 📚`;
+        } else {
+            message = `📘 You scored ${score}/${totalQuestions}. Re-read the characteristics of chordates and subphylum Vertebrata. Ask teacher Mmanga for extra examples! Remember: notochord & dorsal nerve cord are key. 💪`;
+        }
+
+        // provide correct answers hints
+        let correctionNote = `<br><br><span style="font-size:0.9rem;">✅ Correct answers: 1) B (Exoskeleton of chitin is for arthropods), 2) C (Vertebrata), 3) A (Nile perch), 4) B (Mammalia), 5) D (Backbone).</span>`;
+        feedbackDiv.innerHTML = `<div style="padding:6px;">${message}${correctionNote}</div>`;
+        feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+</script>
+</body>
+</html>
